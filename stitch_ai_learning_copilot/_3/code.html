@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Learning Copilot - Parent Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#faf8ff",
+                        "surface-container": "#ededf9",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-dim": "#d9d9e5",
+                        "inverse-primary": "#b4c5ff",
+                        "surface": "#faf8ff",
+                        "inverse-surface": "#2e3039",
+                        "surface-variant": "#e1e2ed",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-secondary-container": "#004666",
+                        "surface-container-highest": "#e1e2ed",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "secondary-container": "#39b8fd",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#943700",
+                        "surface-container-high": "#e7e7f3",
+                        "primary": "#004ac6",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "secondary": "#006591",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#bc4800",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "on-background": "#191b23",
+                        "inverse-on-surface": "#f0f0fb",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-surface": "#191b23",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "on-surface-variant": "#434655",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "card-padding": "20px",
+                        "margin-tablet": "24px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased pb-24 md:pb-0 pt-16">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface-container-low/80 backdrop-blur-xl shadow-sm fixed top-0 w-full z-50">
+<div class="flex justify-between items-center px-gutter h-16 w-full">
+<div class="flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A close-up studio portrait of a professional individual with a subtle smile. The lighting is soft and even, highlighting their features against a neutral, blurred background. The overall style is clean, modern, and suitable for a corporate or professional avatar. The colors are natural and well-balanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9kJtz9G8F6NPMrQcFTeEbVHU_jaDpuLoIvOZNnPZV0JRoBouv25uTJAApDiyGIGXnr16VZ0bSB6jeM_NNpug25ESTlkpBeTOAGD1qJTI8aqhV_nfMUVB8m5h5xtyKBLCGmBkdlUgzFlQWr1PztJMArn3rNRlH-UjZDIxms8an8O_tSu7WtCRFgJiGIZn1d5Qean3c0yN4tLgt7MDoRAwIicgEJQrNCW6uRPlfHXN-5cN83nCWuqhjjlrqYiJNnbJqN9apNFQ19SjA"/>
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface-variant">AI Learning Copilot</span>
+</div>
+<!-- Web Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg flex flex-col items-center gap-1" href="#"><span class="material-symbols-outlined">home</span>首页</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg flex flex-col items-center gap-1" href="#"><span class="material-symbols-outlined">menu_book</span>错题本</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg flex flex-col items-center gap-1" href="#"><span class="material-symbols-outlined">smart_toy</span>助手</a>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg flex flex-col items-center gap-1 scale-95 duration-100" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>报告</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg flex flex-col items-center gap-1" href="#"><span class="material-symbols-outlined">person</span>我的</a>
+</nav>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet py-8 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">学情报告（家长端）</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">小明本周学习进度的综合分析。</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-xl border border-outline-variant font-label-sm text-label-sm text-on-surface flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    本周
+                </button>
+<button class="px-4 py-2 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    导出 PDF
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Growth Score Card (Hero) -->
+<div class="col-span-1 md:col-span-3 lg:col-span-2 bg-surface-container-lowest rounded-xl p-card-padding border border-outline-variant shadow-[0px_4px_12px_rgba(37,99,235,0.04)] relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container">trending_up</span>
+                            AI 成长评分
+                        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">基于表现、稳定性及错题恢复能力。</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">info</span>
+</div>
+</div>
+<div class="mt-8 flex items-end gap-6">
+<div class="text-[64px] font-headline-lg font-bold text-primary leading-none tracking-tighter">92<span class="text-[24px] text-on-surface-variant font-normal">/100</span></div>
+<div class="mb-2 px-3 py-1 rounded-full bg-secondary-container/20 text-secondary border border-secondary-container/30 font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                        较上周 +4
+                    </div>
+</div>
+<div class="mt-8">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-2">
+<span>稳定性</span>
+<span>解题能力</span>
+<span>专注度</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 40%"></div>
+<div class="h-full bg-secondary-container border-l border-surface-container-lowest" style="width: 35%"></div>
+<div class="h-full bg-tertiary-fixed-dim border-l border-surface-container-lowest" style="width: 17%"></div>
+</div>
+</div>
+</div>
+<!-- AI Advice Card -->
+<div class="col-span-1 md:col-span-3 lg:col-span-2 bg-surface-container-lowest rounded-xl p-card-padding border border-outline-variant shadow-[0px_4px_12px_rgba(37,99,235,0.04)] relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full pointer-events-none"></div>
+<h2 class="font-title-lg text-title-lg text-on-background flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                    AI 助手建议
+                </h2>
+<div class="space-y-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">lightbulb</span>
+<span class="font-label-sm text-label-sm text-on-background font-semibold">重点关注：代数</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">小明在二次方程方面的正确率下降了 15%。建议在进入新章节前，专门安排 15 分钟复习因式分解技巧。</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary-container text-[20px]">psychology</span>
+<span class="font-label-sm text-label-sm text-on-background font-semibold">积极反馈</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">几何科目进步显著！错题恢复率提高到了 22%。请鼓励这种进步，建立自信。</p>
+</div>
+</div>
+</div>
+<!-- Subject Radar Chart Placeholder -->
+<div class="col-span-1 md:col-span-1 lg:col-span-2 bg-surface-container-lowest rounded-xl p-card-padding border border-outline-variant shadow-[0px_4px_12px_rgba(37,99,235,0.04)] min-h-[300px] flex flex-col">
+<h2 class="font-title-lg text-title-lg text-on-background flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-on-surface-variant">radar</span>
+                    学科能力
+                </h2>
+<div class="flex-grow flex items-center justify-center relative">
+<!-- Placeholder for Radar Chart -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPgoJPGRlZnM+CgkJPHBhdHRlcm4gaWQ9InBhdHRlcm4iIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CgkJCTxjaXJjbGUgY3g9IjEiIGN5PSIxIiByPSIxIiBmaWxsPSIjZTJlOGYwIi8+CgkJPC9wYXR0ZXJuPgoJPC9kZWZzPgoJPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPgo8L3N2Zz4=')] opacity-50 rounded-lg"></div>
+<div class="w-48 h-48 rounded-full border-2 border-outline-variant/30 flex items-center justify-center relative z-10">
+<div class="w-32 h-32 rounded-full border-2 border-outline-variant/30 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full border-2 border-outline-variant/30"></div>
+</div>
+<!-- Abstract polygon representing radar data -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polygon fill="rgba(37, 99, 235, 0.2)" points="50,10 85,35 75,80 25,75 15,40" stroke="#2563eb" stroke-linejoin="round" stroke-width="2"></polygon>
+</svg>
+</div>
+</div>
+</div>
+<!-- Correctness Trend Placeholder -->
+<div class="col-span-1 md:col-span-2 lg:col-span-2 bg-surface-container-lowest rounded-xl p-card-padding border border-outline-variant shadow-[0px_4px_12px_rgba(37,99,235,0.04)] min-h-[300px] flex flex-col">
+<h2 class="font-title-lg text-title-lg text-on-background flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-on-surface-variant">show_chart</span>
+                    正确率趋势
+                </h2>
+<div class="flex-grow flex items-end justify-between relative pt-8 pb-4 border-b border-outline-variant/30">
+<!-- Y-Axis labels -->
+<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[10px] text-on-surface-variant h-full pb-4">
+<span>100%</span>
+<span>75%</span>
+<span>50%</span>
+</div>
+<!-- Chart Lines -->
+<div class="absolute inset-0 pl-8 pb-4">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Grid lines -->
+<line stroke="#e2e8f0" stroke-dasharray="2,2" stroke-width="0.5" x1="0" x2="100" y1="0" y2="0"></line>
+<line stroke="#e2e8f0" stroke-dasharray="2,2" stroke-width="0.5" x1="0" x2="100" y1="50" y2="50"></line>
+<!-- Data Line -->
+<path d="M0,80 Q20,60 40,70 T80,30 T100,20" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<path d="M0,80 Q20,60 40,70 T80,30 T100,20 L100,100 L0,100 Z" fill="url(#blue-gradient)" opacity="0.2"></path>
+<defs>
+<lineargradient id="blue-gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2563eb"></stop>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between pl-8 mt-2 text-[10px] text-on-surface-variant uppercase tracking-wider">
+<span>周一</span>
+<span>周三</span>
+<span>周五</span>
+<span>周日</span>
+</div>
+</div>
+<!-- Weak Knowledge Heatmap -->
+<div class="col-span-1 md:col-span-3 lg:col-span-4 bg-surface-container-lowest rounded-xl p-card-padding border border-outline-variant shadow-[0px_4px_12px_rgba(37,99,235,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-title-lg text-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-error">local_fire_department</span>
+                        错题热力图
+                    </h2>
+<div class="flex items-center gap-4 text-[10px] text-on-surface-variant">
+<div class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm bg-surface-container"></div>0-2</div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm bg-tertiary-fixed-dim"></div>3-5</div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm bg-tertiary-container"></div>6+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Concept Block -->
+<div class="border border-outline-variant rounded-lg p-3 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="font-label-sm text-label-sm text-on-background mb-2">分数</div>
+<div class="flex gap-1 h-8">
+<div class="flex-1 bg-surface-container rounded-sm" title="Addition"></div>
+<div class="flex-1 bg-tertiary-fixed-dim rounded-sm" title="Subtraction"></div>
+<div class="flex-1 bg-tertiary-container rounded-sm" title="Multiplication"></div>
+</div>
+</div>
+<!-- Concept Block -->
+<div class="border border-outline-variant rounded-lg p-3 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="font-label-sm text-label-sm text-on-background mb-2">几何</div>
+<div class="flex gap-1 h-8">
+<div class="flex-1 bg-surface-container rounded-sm" title="Area"></div>
+<div class="flex-1 bg-surface-container rounded-sm" title="Volume"></div>
+<div class="flex-1 bg-tertiary-fixed-dim rounded-sm" title="Angles"></div>
+</div>
+</div>
+<!-- Concept Block -->
+<div class="border border-outline-variant rounded-lg p-3 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="font-label-sm text-label-sm text-on-background mb-2">语法</div>
+<div class="flex gap-1 h-8">
+<div class="flex-1 bg-tertiary-fixed-dim rounded-sm" title="Verbs"></div>
+<div class="flex-1 bg-tertiary-container rounded-sm" title="Nouns"></div>
+<div class="flex-1 bg-surface-container rounded-sm" title="Adjectives"></div>
+</div>
+</div>
+<!-- Concept Block -->
+<div class="border border-outline-variant rounded-lg p-3 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="font-label-sm text-label-sm text-on-background mb-2">物理</div>
+<div class="flex gap-1 h-8">
+<div class="flex-1 bg-surface-container rounded-sm" title="Force"></div>
+<div class="flex-1 bg-surface-container rounded-sm" title="Motion"></div>
+<div class="flex-1 bg-surface-container rounded-sm" title="Energy"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface/80 dark:bg-inverse-surface/90 backdrop-blur-2xl shadow-[0px_-4px_12px_rgba(0,0,0,0.05)] fixed bottom-0 w-full z-50">
+<div class="flex justify-around items-center h-20 w-full px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 w-16 h-16 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 w-16 h-16 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-label-sm mt-1">错题本</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 w-16 h-16 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm mt-1">助手</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-secondary-container bg-primary-container/20 rounded-xl px-3 py-1 scale-90 duration-200 hover:bg-surface-variant/50 w-16 h-16 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">报告</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 w-16 h-16 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">我的</span>
+</a>
+</div>
+</nav>
+</body></html>

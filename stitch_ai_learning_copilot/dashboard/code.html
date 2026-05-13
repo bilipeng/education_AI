@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#faf8ff",
+                        "surface-container": "#ededf9",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-dim": "#d9d9e5",
+                        "inverse-primary": "#b4c5ff",
+                        "surface": "#faf8ff",
+                        "inverse-surface": "#2e3039",
+                        "surface-variant": "#e1e2ed",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-secondary-container": "#004666",
+                        "surface-container-highest": "#e1e2ed",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "secondary-container": "#39b8fd",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#943700",
+                        "surface-container-high": "#e7e7f3",
+                        "primary": "#004ac6",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "secondary": "#006591",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#bc4800",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "on-background": "#191b23",
+                        "inverse-on-surface": "#f0f0fb",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-surface": "#191b23",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "on-surface-variant": "#434655",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "card-padding": "20px",
+                        "margin-tablet": "24px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .notion-card {
+            background-color: #ffffff;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 4px 12px rgba(37, 99, 235, 0.04);
+            border-radius: 0.75rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface pb-24 pt-16 md:pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-gutter h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3 hover:bg-surface-container-high transition-colors p-2 rounded-full cursor-pointer">
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A close-up studio portrait of a confident young student with a bright expression. The lighting is soft and high-key, illuminating their face evenly against a clean, minimal white background. The overall aesthetic is professional yet approachable, fitting for a modern educational platform profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL3iIiDBu3sWTg_IZnpUGlWckrcblglDW1M5CeHU58eLVcYInMnNK5Vdi7maTCVTQLjDQU075Y2yF-n752d4Ksr4axBdQoJDZtrbNSEX64NQAIWxcAzV1nHN0eNJqXoF6I_woSfnAIO8DCpQoqsd9exBQqyBD2NCrcWzCaninH9lgTTsAjRWxb6IQjK68FngjhdJ5gE39hoNR9-P4vcR-AhDRN0mRm9lGX-NAy8oW9EWKayMAI_F-gjNibVEZLgMGMTg78rGVN04EM"/>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-on-surface">AI 学习监督官</div>
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile md:px-margin-tablet max-w-7xl mx-auto mt-6 space-y-6">
+<!-- Welcome & Grade -->
+<section class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">你好，同学</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">六年级 • 继续保持你的学习记录！</p>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="notion-card p-4 flex flex-col justify-between">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">学习时长</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">2.5h</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">+30m today</div>
+</div>
+<div class="notion-card p-4 flex flex-col justify-between">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">错题数</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">5</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">需要复习</div>
+</div>
+<div class="notion-card p-4 flex flex-col justify-between bg-primary-fixed/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AI 评分</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary">88</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">超过 15% 的同学</div>
+</div>
+<div class="notion-card p-4 flex flex-col justify-between">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">连续天数</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">15 Days</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">加油！</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Left Column: AI Suggestion & Quick Actions -->
+<div class="md:col-span-1 space-y-6">
+<!-- AI Proactive Suggestion Card -->
+<div class="notion-card p-card-padding border-l-4 border-l-secondary-container">
+<div class="flex items-start gap-3">
+<div class="p-2 bg-secondary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">AI 智能建议</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">"你最近在 3 个分数应用题中出现了失误。建议今晚重点复习比例关系，加强理解。"</p>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm text-label-sm shadow-sm hover:bg-primary/90 transition-colors w-full">开始复习</button>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="notion-card p-card-padding">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">快捷操作</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">document_scanner</span>
+<span class="font-body-md text-body-md text-on-surface">OCR 拍照识题</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">pip</span>
+<span class="font-body-md text-body-md text-on-surface">开启悬浮监督</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">assessment</span>
+<span class="font-body-md text-body-md text-on-surface">查看完整报告</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Charts -->
+<div class="md:col-span-2 space-y-6">
+<!-- Wrong Question Trend Chart (Simulated) -->
+<div class="notion-card p-card-padding h-full min-h-[300px] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg text-on-surface">错题趋势</h3>
+<select class="bg-surface-container-low border border-outline-variant text-body-md font-body-md rounded-md px-2 py-1 focus:ring-secondary-container">
+<option>本周</option>
+<option>Last Week</option>
+</select>
+</div>
+<!-- Simulated Bar Chart -->
+<div class="flex-grow flex items-end justify-between gap-2 mt-4 relative">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-label-sm text-on-surface-variant pr-2 border-r border-outline-variant/30 pb-6 w-8 text-right">
+<span>10</span>
+<span>5</span>
+<span>0</span>
+</div>
+<div class="ml-10 w-full flex items-end justify-between h-[200px] gap-2">
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[40%]">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">4</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[60%]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[20%]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[80%]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thu</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[30%]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[50%]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 group">
+<div class="w-full bg-error-container rounded-t-lg relative group-hover:bg-error transition-colors h-[10%]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-2xl shadow-[0px_-4px_12px_rgba(0,0,0,0.05)] md:hidden">
+<div class="flex justify-around items-center h-20 w-full px-2 max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-label-sm mt-1">错题本</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm mt-1">助手</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">报告</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">我的</span>
+</a>
+</div>
+</nav>
+</body></html>

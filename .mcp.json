@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "stitch": {
+      "command": "npx",
+      "args": ["-y", "stitch-mcp"],
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:7890",
+        "HTTPS_PROXY": "http://127.0.0.1:7890",
+        "http_proxy": "http://127.0.0.1:7890",
+        "https_proxy": "http://127.0.0.1:7890",
+        "GOOGLE_CLOUD_PROJECT": "adroit-lock-480403-b4",
+        "GOOGLE_APPLICATION_CREDENTIALS": "C:/Users/PHY/AppData/Roaming/gcloud/application_default_credentials.json"
+      }
+    }
+  }
+}
